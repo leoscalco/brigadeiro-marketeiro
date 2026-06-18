@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brigadeiro de Barcelona - Sabores y pedidos</title>
+    <style>
+      :root {
+        --primary: #591100;
+        --primary-dark: #3b0b00;
+        --secondary: #b9586c;
+        --cream: #fff8dc;
+        --paper: #fffdf8;
+        --caramel: #d2691e;
+        --gold: #d9a632;
+        --ink: #31211c;
+        --muted: #725d55;
+        --line: #eadbd2;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.42;
+      }
+
+      .page {
+        min-height: 297mm;
+        padding: 18mm;
+        break-after: page;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page:last-child {
+        break-after: auto;
+      }
+
+      .cover {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 18mm;
+        background:
+          linear-gradient(135deg, rgba(89, 17, 0, 0.92), rgba(185, 88, 108, 0.78)),
+          url("./assets/vo_prima.jpg") center / cover;
+        color: white;
+      }
+
+      .brand-row,
+      .footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .logo {
+        width: 118px;
+        height: 118px;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 10px 28px rgba(59, 11, 0, 0.28);
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--secondary);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .cover .eyebrow {
+        color: #ffdfe6;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        margin: 0;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 620px;
+        font-size: 58px;
+        line-height: 0.98;
+        font-weight: 400;
+      }
+
+      .cover-copy {
+        align-self: center;
+      }
+
+      .cover-copy p {
+        max-width: 520px;
+        margin: 20px 0 0;
+        font-size: 19px;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 28px;
+      }
+
+      .pill {
+        border: 1px solid rgba(255,255,255,0.55);
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: rgba(255,255,255,0.12);
+        font-size: 13px;
+      }
+
+      .cta-box {
+        max-width: 360px;
+        border-left: 3px solid #ffdfe6;
+        padding-left: 16px;
+        font-size: 15px;
+      }
+
+      .intro {
+        background:
+          radial-gradient(circle at top right, rgba(185, 88, 108, 0.13), transparent 36%),
+          var(--paper);
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: 1fr 0.92fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .section-heading {
+        margin-bottom: 18px;
+      }
+
+      .section-heading p {
+        margin: 0 0 6px;
+        color: var(--secondary);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .section-heading h2 {
+        color: var(--primary);
+        font-size: 34px;
+        line-height: 1.05;
+        font-weight: 400;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 16px;
+        margin: 0 0 18px;
+      }
+
+      .note {
+        border-radius: 8px;
+        background: #fff1f4;
+        border: 1px solid #f0c8d0;
+        color: var(--primary);
+        padding: 14px 16px;
+        font-size: 13px;
+      }
+
+      .package-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 6px 24px rgba(89, 17, 0, 0.08);
+        background: white;
+      }
+
+      .package-table th,
+      .package-table td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+      }
+
+      .package-table th {
+        background: var(--primary);
+        color: white;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .package-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .extras {
+        list-style: none;
+        padding: 0;
+        margin: 18px 0 0;
+        display: grid;
+        gap: 9px;
+      }
+
+      .extras li {
+        display: grid;
+        gap: 2px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: white;
+        border: 1px solid var(--line);
+      }
+
+      .extras strong {
+        color: var(--primary);
+        font-size: 12px;
+      }
+
+      .extras span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .flavor-page {
+        background:
+          linear-gradient(90deg, rgba(255, 248, 220, 0.85), rgba(255,255,255,0.88)),
+          var(--paper);
+      }
+
+      .flavor-section {
+        margin-bottom: 18px;
+      }
+
+      .flavor-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .flavor-card {
+        min-height: 88px;
+        display: grid;
+        grid-template-columns: 20px 1fr;
+        gap: 10px;
+        padding: 12px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 3px 12px rgba(89, 17, 0, 0.045);
+      }
+
+      .swatch {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--swatch);
+        border: 1px solid rgba(89, 17, 0, 0.24);
+        margin-top: 3px;
+      }
+
+      .flavor-topline {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .flavor-card h3 {
+        color: var(--primary);
+        font-size: 15px;
+        line-height: 1.12;
+      }
+
+      .flavor-card strong {
+        color: var(--secondary);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .flavor-card p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+
+      .closing {
+        display: grid;
+        grid-template-columns: 1fr 0.78fr;
+        gap: 22px;
+        align-items: center;
+        background:
+          radial-gradient(circle at top left, rgba(217, 166, 50, 0.22), transparent 35%),
+          linear-gradient(140deg, #fffdf8 0%, #fff4e3 100%);
+      }
+
+      .closing-card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 8px 28px rgba(89, 17, 0, 0.1);
+      }
+
+      .steps {
+        counter-reset: steps;
+        list-style: none;
+        padding: 0;
+        margin: 18px 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      .steps li {
+        counter-increment: steps;
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .steps li::before {
+        content: counter(steps);
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: white;
+        font-weight: 700;
+      }
+
+      .small-print {
+        color: var(--muted);
+        font-size: 10.5px;
+      }
+
+      .footer {
+        position: absolute;
+        left: 18mm;
+        right: 18mm;
+        bottom: 10mm;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="page cover">
+        <div class="brand-row">
+          <img class="logo" src="./assets/brigadeiro-logo.png" alt="Brigadeiro de Barcelona" />
+          <span>@brigadeirodebarcelona</span>
+        </div>
+        <div class="cover-copy">
+          <p class="eyebrow">Sabores y pedidos</p>
+          <h1>Brigadeiro de Barcelona</h1>
+          <p>Brigadeiros artesanales con autentico sabor de Brasil. Un pedacito de Brasil en Barcelona, hecho a mano con calma y carino.</p>
+          <div class="pill-row">
+            <span class="pill">Hechos a mano</span>
+            <span class="pill">Receta familiar</span>
+            <span class="pill">Brasil en Barcelona</span>
+            <span class="pill">Para regalos y eventos</span>
+          </div>
+        </div>
+        <div class="footer-row">
+          <div class="cta-box">Pedidos por WhatsApp o en brigadeirodebarcelona.es</div>
+          <span>brigadeirodebarcelona.es</span>
+        </div>
+      </section>
+
+      <section class="page intro">
+        <div class="two-column">
+          <div>
+            <div class="section-heading">
+              <p>Como pedir</p>
+              <h2>Elige tu caja y combina tus sabores favoritos.</h2>
+            </div>
+            <p class="lead">Cada brigadeiro se prepara artesanalmente, con el sabor de Brasil y el cuidado de una receta de familia. Perfecto para regalar, compartir o celebrar.</p>
+            <div class="note">Para eventos, empresas, aniversarios o bodas, escribe con antelacion para preparar una propuesta a medida.</div>
+            <ul class="extras">
+      <li>
+        <strong>Por encima de 200 unidades</strong>
+        <span>+50 unidades por 30 euros</span>
+      </li>
+      <li>
+        <strong>Entrega personalizada</strong>
+        <span>+5 euros, a confirmar por WhatsApp</span>
+      </li>
+      <li>
+        <strong>Pedido minimo comunicado</strong>
+        <span>15 euros</span>
+      </li>
+      <li>
+        <strong>Antelacion recomendada</strong>
+        <span>minimo 2 dias, segun disponibilidad</span>
+      </li></ul>
+          </div>
+          <div>
+            <div class="section-heading">
+              <p>Paquetes</p>
+              <h2>Precios de referencia</h2>
+            </div>
+            <table class="package-table">
+              <thead>
+                <tr>
+                  <th>Caja</th>
+                  <th>Precio</th>
+                  <th>Sabores</th>
+                  <th>Ref./ud</th>
+                </tr>
+              </thead>
+              <tbody>
+      <tr>
+        <td>24 uds</td>
+        <td>30 €</td>
+        <td>3 sabores</td>
+        <td>1,25 €</td>
+      </tr>
+      <tr>
+        <td>30 uds</td>
+        <td>35 €</td>
+        <td>4 sabores</td>
+        <td>1,17 €</td>
+      </tr>
+      <tr>
+        <td>40 uds</td>
+        <td>46 €</td>
+        <td>5 sabores</td>
+        <td>1,15 €</td>
+      </tr>
+      <tr>
+        <td>50 uds</td>
+        <td>55 €</td>
+        <td>6 sabores</td>
+        <td>1,10 €</td>
+      </tr>
+      <tr>
+        <td>65 uds</td>
+        <td>68 €</td>
+        <td>8 sabores</td>
+        <td>1,05 €</td>
+      </tr>
+      <tr>
+        <td>80 uds</td>
+        <td>80 €</td>
+        <td>10 sabores</td>
+        <td>1 €</td>
+      </tr>
+      <tr>
+        <td>100 uds</td>
+        <td>92 €</td>
+        <td>12 sabores</td>
+        <td>0,92 €</td>
+      </tr>
+      <tr>
+        <td>150 uds</td>
+        <td>135 €</td>
+        <td>15 sabores</td>
+        <td>0,90 €</td>
+      </tr>
+      <tr>
+        <td>200 uds</td>
+        <td>160 €</td>
+        <td>20 sabores</td>
+        <td>0,80 €</td>
+      </tr></tbody>
+            </table>
+            <p class="small-print">Precios consultados el 2026-06-18 en https://brigadeirodebarcelona.es/order. Confirmar disponibilidad, sabores y entrega antes de cerrar el pedido.</p>
+          </div>
+        </div>
+        <div class="footer">
+          <span>Brigadeiro de Barcelona</span>
+          <span>Sabores y pedidos</span>
+        </div>
+      </section>
+
+      <section class="page flavor-page">
+        
+    <section class="flavor-section">
+      <div class="section-heading">
+        <p>Sabores</p>
+        <h2>Tradicionales</h2>
+      </div>
+      <div class="flavor-grid">
+        
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#591100"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Tradicional de Chocolate</h3>
+                    <strong>2,50 €</strong>
+                  </div>
+                  <p>Clasico brigadeiro de chocolate con granulado.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#FFFFFF"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Beijinho de Coco</h3>
+                    <strong>2,50 €</strong>
+                  </div>
+                  <p>Dulce cremoso de coco con un toque especial.</p>
+                </div>
+              </article>
+      </div>
+    </section>
+        
+    <section class="flavor-section">
+      <div class="section-heading">
+        <p>Sabores</p>
+        <h2>Especiales</h2>
+      </div>
+      <div class="flavor-grid">
+        
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#DEB887"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Cajuzinho (Cacahuete)</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Hecho con cacahuete y anacardo tostado.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#FF9BB3"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Bicho de Pe (Fresa)</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Brigadeiro rosa con sabor a fresa.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#BCAAA4"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Casadinho (Blanco y negro)</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Mitad blanco, mitad chocolate: la pareja perfecta.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#F5F5F5"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Chocolate Blanco</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Brigadeiro suave de chocolate blanco.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#D2B48C"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Pacoca (Cacahuete)</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Sabor brasileno hecho con pacoca de cacahuete.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#8B5E3C"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Chocolate y Almendras</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Chocolate con crujientes almendras.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#E0C9A6"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Coco Quemado</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Coco tostado con caramelo suave.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#F8C8DC"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Napolitano</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Blanco, negro y fresa en un solo bocado.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#FFF59D"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Limon (Siciliano)</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Toque citrico refrescante.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#FFD1DC"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Confetti</h3>
+                    <strong>3 €</strong>
+                  </div>
+                  <p>Chocolate con confites de colores.</p>
+                </div>
+              </article>
+      </div>
+    </section>
+        <div class="footer">
+          <span>@brigadeirodebarcelona</span>
+          <span>Brigadeiros artesanales</span>
+        </div>
+      </section>
+
+      <section class="page flavor-page">
+        
+    <section class="flavor-section">
+      <div class="section-heading">
+        <p>Sabores</p>
+        <h2>Con fruta</h2>
+      </div>
+      <div class="flavor-grid">
+        
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#E6E6FA"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Sorpresa de Uva</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Uva entera envuelta en brigadeiro.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#3E2723"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Floresta Negra</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate con cereza.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#FFE5B4"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Bombom de Papaya</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Dulce y tropical.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#FFCDD2"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Cereza</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate blanco con cereza.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#E0E0E0"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Uva Crocante</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Blanco con uva y cereales.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#F48FB1"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Sensacao</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate con fresa.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#FFE0B2"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Romeu y Julieta</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Blanco con guayaba.</p>
+                </div>
+              </article>
+      </div>
+    </section>
+        <div class="footer">
+          <span>@brigadeirodebarcelona</span>
+          <span>Sabores con fruta y memoria brasilena</span>
+        </div>
+      </section>
+
+      <section class="page flavor-page">
+        
+    <section class="flavor-section">
+      <div class="section-heading">
+        <p>Sabores</p>
+        <h2>Con relleno y premium</h2>
+      </div>
+      <div class="flavor-grid">
+        
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#93C572"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Pistache</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate blanco con pistacho.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#A1887F"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Palha Italiana</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate con galletas; textura irresistible.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#E3C9A8"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Crocante</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Dulce de leche con chocolate blanco.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#2F2F2F"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Oreo</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Blanco con trocitos de galleta Oreo.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#D2B48C"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Churros</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Relleno de dulce de leche con canela.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#C4A484"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Kinder Bueno</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate blanco y negro con Kinder.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#B5651D"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Ovomaltine</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate con crocante de Ovomaltine.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#591100"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Charge</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate con crema de mani.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#FFF8DC"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Leche Nido con Nutella</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Blanco con relleno de Nutella.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#591100"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Prestigio</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate con coco.</p>
+                </div>
+              </article>
+              <article class="flavor-card">
+                <span class="swatch" style="--swatch:#B71C1C"></span>
+                <div>
+                  <div class="flavor-topline">
+                    <h3>Kit Kat</h3>
+                    <strong>3,50 €</strong>
+                  </div>
+                  <p>Chocolate negro con Kit Kat.</p>
+                </div>
+              </article>
+      </div>
+    </section>
+        <div class="footer">
+          <span>@brigadeirodebarcelona</span>
+          <span>Hechos con carino en Barcelona</span>
+        </div>
+      </section>
+
+      <section class="page closing">
+        <div>
+          <div class="section-heading">
+            <p>Celebraciones</p>
+            <h2>Para regalos, fiestas y momentos que merecen algo especial.</h2>
+          </div>
+          <p class="lead">Brigadeiros artesanales para aniversarios, bodas, eventos de empresa, encuentros familiares y detalles dulces con sabor brasileno.</p>
+          <ol class="steps">
+            <li><span>Elige el tamano de la caja o cuenta el numero aproximado de personas.</span></li>
+            <li><span>Selecciona tus sabores favoritos segun el maximo de la caja.</span></li>
+            <li><span>Escribe para confirmar fecha, entrega y disponibilidad.</span></li>
+          </ol>
+        </div>
+        <aside class="closing-card">
+          <img class="logo" src="./assets/brigadeiro-logo.png" alt="Brigadeiro de Barcelona" />
+          <h2 style="margin-top:18px;color:var(--primary);font-size:30px;">Reserva tu caja</h2>
+          <p class="lead">Pedidos por WhatsApp o en la web. Para eventos, Ju prepara una propuesta segun fecha, cantidad y estilo de celebracion.</p>
+          <p><strong>@brigadeirodebarcelona</strong><br />brigadeirodebarcelona.es</p>
+          <p class="small-print">Precios y sabores extraidos de la pagina publica de pedidos. Confirmar disponibilidad antes de compartir.</p>
+        </aside>
+        <div class="footer">
+          <span>Brigadeiro de Barcelona</span>
+          <span>Un pedacito de Brasil en Barcelona</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

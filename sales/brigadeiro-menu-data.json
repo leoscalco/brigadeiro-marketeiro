@@ -1,0 +1,65 @@
+{
+  "source": {
+    "website": "https://brigadeirodebarcelona.es/order",
+    "consultedAt": "2026-06-18",
+    "note": "Precios y sabores extraidos de la pagina publica de pedidos. Confirmar disponibilidad antes de compartir."
+  },
+  "brand": {
+    "name": "Brigadeiro de Barcelona",
+    "headline": "Brigadeiros artesanales con autentico sabor de Brasil",
+    "tagline": "Un pedacito de Brasil en Barcelona, hecho a mano con calma y carino.",
+    "cta": "Pedidos por WhatsApp o en brigadeirodebarcelona.es",
+    "instagram": "@brigadeirodebarcelona",
+    "website": "brigadeirodebarcelona.es"
+  },
+  "packages": [
+    { "pieces": 24, "price": 30, "maxFlavors": 3 },
+    { "pieces": 30, "price": 35, "maxFlavors": 4 },
+    { "pieces": 40, "price": 46, "maxFlavors": 5 },
+    { "pieces": 50, "price": 55, "maxFlavors": 6 },
+    { "pieces": 65, "price": 68, "maxFlavors": 8 },
+    { "pieces": 80, "price": 80, "maxFlavors": 10 },
+    { "pieces": 100, "price": 92, "maxFlavors": 12 },
+    { "pieces": 150, "price": 135, "maxFlavors": 15 },
+    { "pieces": 200, "price": 160, "maxFlavors": 20 }
+  ],
+  "extras": [
+    { "label": "Por encima de 200 unidades", "value": "+50 unidades por 30 euros" },
+    { "label": "Entrega personalizada", "value": "+5 euros, a confirmar por WhatsApp" },
+    { "label": "Pedido minimo comunicado", "value": "15 euros" },
+    { "label": "Antelacion recomendada", "value": "minimo 2 dias, segun disponibilidad" }
+  ],
+  "flavors": [
+    { "name": "Tradicional de Chocolate", "desc": "Clasico brigadeiro de chocolate con granulado.", "price": 2.5, "color": "#591100", "category": "Tradicionales" },
+    { "name": "Beijinho de Coco", "desc": "Dulce cremoso de coco con un toque especial.", "price": 2.5, "color": "#FFFFFF", "category": "Tradicionales" },
+    { "name": "Cajuzinho (Cacahuete)", "desc": "Hecho con cacahuete y anacardo tostado.", "price": 3, "color": "#DEB887", "category": "Especiales" },
+    { "name": "Bicho de Pe (Fresa)", "desc": "Brigadeiro rosa con sabor a fresa.", "price": 3, "color": "#FF9BB3", "category": "Especiales" },
+    { "name": "Casadinho (Blanco y negro)", "desc": "Mitad blanco, mitad chocolate: la pareja perfecta.", "price": 3, "color": "#BCAAA4", "category": "Especiales" },
+    { "name": "Chocolate Blanco", "desc": "Brigadeiro suave de chocolate blanco.", "price": 3, "color": "#F5F5F5", "category": "Especiales" },
+    { "name": "Pacoca (Cacahuete)", "desc": "Sabor brasileno hecho con pacoca de cacahuete.", "price": 3, "color": "#D2B48C", "category": "Especiales" },
+    { "name": "Chocolate y Almendras", "desc": "Chocolate con crujientes almendras.", "price": 3, "color": "#8B5E3C", "category": "Especiales" },
+    { "name": "Coco Quemado", "desc": "Coco tostado con caramelo suave.", "price": 3, "color": "#E0C9A6", "category": "Especiales" },
+    { "name": "Napolitano", "desc": "Blanco, negro y fresa en un solo bocado.", "price": 3, "color": "#F8C8DC", "category": "Especiales" },
+    { "name": "Limon (Siciliano)", "desc": "Toque citrico refrescante.", "price": 3, "color": "#FFF59D", "category": "Especiales" },
+    { "name": "Confetti", "desc": "Chocolate con confites de colores.", "price": 3, "color": "#FFD1DC", "category": "Especiales" },
+    { "name": "Pistache", "desc": "Chocolate blanco con pistacho.", "price": 3.5, "color": "#93C572", "category": "Con relleno y premium" },
+    { "name": "Palha Italiana", "desc": "Chocolate con galletas; textura irresistible.", "price": 3.5, "color": "#A1887F", "category": "Con relleno y premium" },
+    { "name": "Crocante", "desc": "Dulce de leche con chocolate blanco.", "price": 3.5, "color": "#E3C9A8", "category": "Con relleno y premium" },
+    { "name": "Oreo", "desc": "Blanco con trocitos de galleta Oreo.", "price": 3.5, "color": "#2F2F2F", "category": "Con relleno y premium" },
+    { "name": "Churros", "desc": "Relleno de dulce de leche con canela.", "price": 3.5, "color": "#D2B48C", "category": "Con relleno y premium" },
+    { "name": "Kinder Bueno", "desc": "Chocolate blanco y negro con Kinder.", "price": 3.5, "color": "#C4A484", "category": "Con relleno y premium" },
+    { "name": "Ovomaltine", "desc": "Chocolate con crocante de Ovomaltine.", "price": 3.5, "color": "#B5651D", "category": "Con relleno y premium" },
+    { "name": "Charge", "desc": "Chocolate con crema de mani.", "price": 3.5, "color": "#591100", "category": "Con relleno y premium" },
+    { "name": "Sorpresa de Uva", "desc": "Uva entera envuelta en brigadeiro.", "price": 3.5, "color": "#E6E6FA", "category": "Con fruta" },
+    { "name": "Floresta Negra", "desc": "Chocolate con cereza.", "price": 3.5, "color": "#3E2723", "category": "Con fruta" },
+    { "name": "Bombom de Papaya", "desc": "Dulce y tropical.", "price": 3.5, "color": "#FFE5B4", "category": "Con fruta" },
+    { "name": "Cereza", "desc": "Chocolate blanco con cereza.", "price": 3.5, "color": "#FFCDD2", "category": "Con fruta" },
+    { "name": "Uva Crocante", "desc": "Blanco con uva y cereales.", "price": 3.5, "color": "#E0E0E0", "category": "Con fruta" },
+    { "name": "Leche Nido con Nutella", "desc": "Blanco con relleno de Nutella.", "price": 3.5, "color": "#FFF8DC", "category": "Con relleno y premium" },
+    { "name": "Prestigio", "desc": "Chocolate con coco.", "price": 3.5, "color": "#591100", "category": "Con relleno y premium" },
+    { "name": "Sensacao", "desc": "Chocolate con fresa.", "price": 3.5, "color": "#F48FB1", "category": "Con fruta" },
+    { "name": "Romeu y Julieta", "desc": "Blanco con guayaba.", "price": 3.5, "color": "#FFE0B2", "category": "Con fruta" },
+    { "name": "Kit Kat", "desc": "Chocolate negro con Kit Kat.", "price": 3.5, "color": "#B71C1C", "category": "Con relleno y premium" }
+  ]
+}
+
